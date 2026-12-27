@@ -3,37 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>JS Universe</title>
 </head>
 <body>
     <header>
         <h1>JS Universe</h1>
-        <button class="menu-toggle">☰</button>
-        <nav class="navbar">
-            <a href="#js-vars">JS Variables</a>
-            <a href="#js-scope">JS Scope</a>
-            <a href="#js-Functions">JS Functions</a>
-            <a href="#js-event-triggers">Js EventTriggers</a>
-            <a href="#js-popupBoxes">JS Popup Boxes</a> 
+        <nav class="navbar" id="navbar">
+            <a href="#js-vars">Variables</a>
+            <a href="#js-scope">Scope</a>
+            <a href="#js-Functions">Functions</a>
+            <a href="#js-event-triggers">EventTriggers</a>
+            <a href="#js-popupBoxes">Popup Boxes</a> 
+            <a href="index.html">❮</a>
+            <a href="Canteen.html">❯</a>
         </nav>
+        <nav class="mobile-nav">
+            <a href="index.html">❮</a>
+            <a href="Canteen.html">❯</a>
+         </nav>
+         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
      </header>
     <main>
          <section id="js-vars">
-            <h2>JavaScript Variables</h2>
-            <p>Mounika</p>
+            <div class="main-div">
+                <div class="btn-1">
+                   <h2>Variables</h2>
+                   <br>
+                  <p> Variables are containers used to store data values in JavaScript.<br>
+                      They help us store and manage information such as names, prices, quantities, and calculations.
+                      <br><br>
+                      Types of Variables:-
+                      <br>
+                       ➤ <b>var</b> – Function-scoped variable.
+                       <br>
+                       ➤ <b>let</b> – Block-scoped variable that can be reassigned.
+                       <br>
+                       ➤ <b>const</b> – Block-scoped variable that cannot be reassigned.
+                  </p>
+                  <br>
+                  <button type="button" onclick="showVar()">Try var</button>
+                   <button type="button" onclick="showLet()">Try let</button>
+                   <button type="button" onclick="showConst()">Try const</button>
+                </div>
+                <div>
+                   <h4>Example:</h4>
+                   <br>
+                   <p id="var"></p>
+                   <p id="let"></p>
+                   <p id="const"></p>
+                </div>
+            </div>
          </section>
          <section id="js-scope">
-            <h2>JavaScript Scopes</h2>
+            <div class="main-div">
+                <div class="btn-2">
+                   <h2>Scope</h2><br>
+                      <p>
+                          Scope determines where variables
+                          can be accessed in JavaScript.
+                      </p><br>
+                      <h3>1. Global Scope</h3>
+                        <p>Variables accessible throughout their accessible script scope.</p>
+                        <button onclick="globalScope()">Explore Global Scope</button><br><br>
+                      <h3>2. Function Scope</h3>
+                        <p>Variables accessible only inside their function.</p>
+                        <button onclick="functionScope()">Explore Function Scope</button><br><br>
+                      <h3>3. Block Scope</h3>
+                        <p>Variables accessible only inside their block.</p>
+                        <button onclick="blockScope()">Explore Block Scope</button><br><br>
+                      <h3>4. Lexical Scope</h3>
+                        <p>Inner functions can access outer function variables.</p>
+                       <button onclick="lexicalScope()">Explore Lexical Scope</button><br><br>
+                    <p id="scopeOutput"></p>
+                </div>
+                <div>
+                   <h3>Example:</h3>
+                   <div id="global" class="scope">
+                   <p><pre><code>let canteenName = "Campus Canteen";
+                      function globalScope() {
+                               document.getElementById("scopeOutput")
+                               .textContent = "Global Scope: " + canteenName;
+                      }<pre><code></code>
+                   </p>
+                   </div>
+                   <div id="functional" class="scope">
+                      <p><pre><code>function functionScope() {
+                           function calculateBill() {
+                             let total = 500;
+                             return total;
+                           }
+                           document.getElementById("scopeOutput")
+                           .textContent = "Function Scope: " + calculateBill();
+                         }</code></pre>
+                        </p>
+                   </div>
+                   <div id="block" class="scope">
+                       <p><pre><code>function blockScope() {
+                            if (true) {
+                               let discount = 50;
+                               document.getElementById("scopeOutput")
+                               .textContent = "Block Scope: Discount = " + discount;
+                            }
+                       }</code></pre>
+                     </p>
+                   </div>
+                   <div id="lexical" class="scope">
+                      <p> <pre><code>function lexicalScope() {
+                           function cart() { 
+                              let total = 500;
+
+                             function displayTotal() {
+                                 return total;
+                            }
+
+                            return displayTotal();
+                           }
+
+                          document.getElementById("scopeOutput")
+                         .textContent = "Lexical Scope: " + cart();
+                         }</code></pre>
+                      </p>
+                   </div>
+                </div>
+            </div>
          </section>
          <section id="js-Functions">
-            <h2>JavaScript Functions</h2>
+            <div class="main-div">
+                <div class="btn-3">
+                   <h2>Functions</h2><br>
+                   <p>Functions are reusable blocks of code designed to perform specific tasks.<br>
+                      They help organize code, reduce repetition, and make programs easier to maintain.<br>
+                      JavaScript supports different types of functions that help developers<br>
+                       perform calculations, handle user interactions, and process data.</p><br>
+                  
+                  <p>
+                     Types of Functions:-</p><br>
+                    <button onclick="declarate()">1. Function Declaration</button><br><br>
+                    <button onclick="expr()">2. Function Expression</button><br><br>
+                    <button onclick="arrow()">3. Arrow Function</button><br><br>
+                    <button onclick="anonymous()">4. Anonymous Function</button><br><br>
+                    <button onclick="iife()">5. Immediately Invoked Function Expression (IIFE)</button>
+                  
+                </div>
+                <div>
+                   <h3>Example:</h3>
+                   <div id="declaration" class="function">
+                      <p>
+                        <pre>
+                           <code>
+                               function greet() {
+                                   let name = "Rahul";
+                                   console.log("Hello " + name);
+                               }
+
+                              greet();
+                           </code>
+                        </pre>
+                      </p>
+                   </div>
+                   <div id="expression" class="function">
+                      <p>
+                        <pre>
+                           <code>
+                              let add = function() {
+                                 let a = 10;
+                                 let b = 20;
+
+                                 console.log(a + b);
+                                 };
+
+                                add();
+                           </code>
+                        </pre>
+                      </p>
+                   </div>
+                   <div id="arrow" class="function">
+                      <p>
+                        <pre>
+                           <code>
+                              let multiply = () => {
+                                 let a = 5;
+                                 let b = 4;
+
+                                 console.log(a * b);
+                              };
+
+                              multiply();
+                           </code>
+                        </pre>
+                      </p>
+                   </div>
+                   <div id="anonymous" class="function">
+                      <p>
+                        <pre>
+                           <code>
+                              setTimeout(function() {
+                                     console.log("Welcome to JS Universe!");
+                              }, 1000);
+                           </code>
+                        </pre>
+                      </p>
+                   </div>
+                   <div id="iife" class="function">
+                     <p>
+                        <pre>
+                           <code>
+                               (function() {
+                                      let message = "Learning JavaScript!";
+                                      console.log(message);
+                               })();
+                           </code>
+                        </pre>
+                      </p>
+                   </div>
+                </div>
+            </div>
          </section>
-         <section id="js-event-triggers">
-            <h2>JavaScript Event Triggers</h2>
-         </section>
+         <section id="event-triggers">
+    <div class="main-div">
+
+        <div class="btn-2">
+            <h2>Event Triggers</h2>
+
+            <p>
+                Event triggers are actions or instructions
+                that cause events to occur in JavaScript.
+                They help websites respond to user actions.
+            </p>
+
+            <h3>1. Inline Event Trigger</h3>
+            <p>Triggers an event directly using an HTML attribute.</p>
+            <button onclick="showInline()">Explore Inline Event</button>
+            <br><br>
+
+            <h3>2. DOM Event Property</h3>
+            <p>Assigns an event handler using a DOM property.</p>
+            <button onclick="showDOM()">Explore DOM Event</button>
+            <br><br>
+
+            <h3>3. addEventListener()</h3>
+            <p>Attaches an event listener to an HTML element.</p>
+            <button onclick="showListener()">Explore Event Listener</button>
+            <br><br>
+
+            <h3>4. Programmatic Trigger</h3>
+            <p>Triggers an event using JavaScript.</p>
+            <button onclick="showProgrammatic()">Explore Click Method</button>
+            <br><br>
+
+            <h3>5. Custom Event</h3>
+            <p>Creates and triggers user-defined events.</p>
+            <button onclick="showCustom()">Explore Custom Event</button>
+        </div>
+
+        <div>
+            <h3>Example:</h3>
+
+            <div id="inlineExample" class="event-trigger-example">
+                <pre><code>
+&lt;button onclick="alert('Welcome!')"&gt;
+    Click Me
+&lt;/button&gt;
+                </code></pre>
+            </div>
+
+            <div id="domExample" class="event-trigger-example">
+                <pre><code>
+document.getElementById("myButton").onclick =
+function() {
+    alert("Button clicked!");
+};
+                </code></pre>
+            </div>
+
+            <div id="listenerExample" class="event-trigger-example">
+                <pre><code>
+document.getElementById("listenBtn")
+.addEventListener("click", function() {
+    alert("Event Listener Triggered!");
+});
+                </code></pre>
+            </div>
+
+            <div id="programmaticExample" class="event-trigger-example">
+                <pre><code>
+function triggerClick() {
+    document.getElementById("originalBtn").click();
+}
+                </code></pre>
+            </div>
+
+            <div id="customExample" class="event-trigger-example">
+                <pre><code>
+document.addEventListener("orderPlaced", function() {
+    alert("Order placed successfully!");
+});
+
+function triggerCustomEvent() {
+    let event = new Event("orderPlaced");
+    document.dispatchEvent(event);
+}
+                </code></pre>
+            </div>
+
+        </div>
+    </div>
+</section>
          <section id="js-popupBoxes">
-            <h2>JavaScript PopupBoxes</h2>
+            <div class="main-div">
+                <div class="btn-5">
+                   <h2>Popup Boxes</h2><br>
+                  <p>Popup boxes are browser dialog boxes used to communicate with users.<br>
+                   They display messages, request confirmation, and collect simple information.<br><br>
+                  JavaScript provides three main popup boxes.<br>
+                  ➤<b>Alert Box</b> -Displays an information message with an OK button.<br>
+                     Example: Displaying an order success notification.<br>
+                     <button onclick="showAlert()">Show Alert</button><br><br>
+                  ➤ <b>Confirm Box</b>-Displays a message with OK and Cancel buttons. It returns either true or false.<br>
+                        Example: Asking the user to confirm an order.<br>
+                        <button onclick="showConfirm()">Confirm Box</button><br><br>
+                  ➤ <b>Prompt Box</b>-Displays a dialog box that accepts input from the user.<br>
+                        Example: Asking customers to enter their names.<br>
+                        <button onclick="showPrompt()">Prompt Box</button>
+                   </p>
+                </div>
+                
+            </div>
          </section>
     </main>
+    <footer>
+       <p>&copy; Learning JavaScript</p>
+    </footer>
 </body>
 </html>

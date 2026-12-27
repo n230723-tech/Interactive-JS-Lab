@@ -10,103 +10,37 @@
 <body>
      <header>
         <h1>JS Universe</h1>
-        <button class="menu-toggle">☰</button>
-        <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="ExploreJS.html">Explore JS</a>
-            <a href="Canteen.html">Food Menu</a>
-            
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <nav class="navbar" id="navbar">
+          <a href="index.html">Home</a>
+          <a href="ExploreJS.html">Explore JS</a>
+          <a href="Canteen.html">Food Menu</a>
         </nav>
      </header>
      <main>
          <section id="home" class="home">
+          
            <h1>Welcome to JavaScript World!</h1>
+           <br>
            <h2>Explore. Learn. Interact.</h2>
+           <br>
            <p>Welcome to JavaScript World, a place where you can discover the power of JavaScript
               and learn how it makes websites dynamic, interactive, and engaging.
-              JavaScript is one of the most popular programming languages
+              <br><br>JavaScript is one of the most popular programming languages
                used in web development. It brings life to websites by allowing
                 users to interact with buttons, forms, menus, animations, and much more.</p>
-            <button type="button" id="Explore" >Explore Now!</button>
-            <button type="button" id="Application">Explore Canteen!</button>
+           <br>
+            <div class="btn-align">
+                <button type="button" id="Explore" class="explore">Explore JS</button>
+                <button type="button" id="Application" class="application">Explore Canteen!</button>
+            </div>
+            <br>
+           <p><i>Learn JavaScript concepts through practical examples and interactive demonstrations.</i></p>
          </section>
          
      </main>
      <footer>
-
-     </footer>
+       <p>&copy; Learning JavaScript</p>
+    </footer>
 </body>
 </html>
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interactive Bites - a JavaScript-powered campus canteen demo.">
-  <title>Interactive Bites | Campus Canteen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#home"><span class="brand-mark">IB</span><span>interactive<span class="brand-accent">bites</span><small>CAMPUS CANTEEN</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#concepts">JS Lab</a><a href="#menu">Food Menu</a><a href="#cart" class="nav-cart">Cart <span id="navCartCount">0</span></a>
-    </nav>
-    <a class="header-cta" href="#menu">Order food <span>↗</span></a>
-  </header>
-
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS FOOD CORNER</div>
-        <h1>Good food.<br><em>Great clicks.</em></h1>
-        <p class="hero-lead">A little taste of campus life, powered by JavaScript. Explore the menu, build your cart and see the magic happen.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#menu">Explore the menu <span>→</span></a><a class="text-link" href="#concepts">Explore JS concepts ↓</a></div>
-        <div class="hero-note"><span class="note-icon">✦</span> Freshly made for curious minds.</div>
-      </div>
-      <div class="hero-art">
-        <div class="hero-circle"></div>
-        <div class="hero-tag tag-top">MADE WITH ♥ ON CAMPUS</div>
-        <div class="hero-food">🍔</div>
-        <div class="float-card float-one"><span>🍟</span><div><b>Snack happy</b><small>One click away</small></div></div>
-        <div class="float-card float-two"><span>⚡</span><div><b>Quick & easy</b><small>Powered by JS</small></div></div>
-        <div class="hero-tag tag-bottom">BITE INTO SOMETHING GOOD</div>
-      </div>
-    </section>
-
-    <section class="ticker"><div>FRESH FLAVOURS <b>✳</b> SMART ORDERING <b>✳</b> CAMPUS FAVOURITES <b>✳</b> GOOD VIBES ONLY <b>✳</b> FRESH FLAVOURS <b>✳</b> SMART ORDERING <b>✳</b></div></section>
-
-    <section class="section-wrap concept-section" id="concepts">
-      <div class="section-heading"><div><div class="eyebrow">BEHIND THE BITES / 01</div><h2>JavaScript, <em>in action.</em></h2></div><p>Explore the building blocks behind this interactive website. Tap a button and watch the browser respond.</p></div>
-      <div class="concept-grid">
-        <article class="concept-card"><div class="card-top"><span class="concept-icon peach">⌘</span><span class="module-no">MODULE 01</span></div><h3>Variables & scope</h3><p>See how <code>var</code>, <code>let</code>, <code>const</code> and different scopes work.</p><button class="outline-btn" id="scopeBtn">Explore scope <span>↗</span></button><pre id="scopeOutput" class="output">Your result will appear here…</pre></article>
-        <article class="concept-card"><div class="card-top"><span class="concept-icon lilac">ƒ</span><span class="module-no">MODULE 02</span></div><h3>Functions</h3><p>Run declarations, expressions, arrow functions and an IIFE.</p><button class="outline-btn" id="functionBtn">Execute functions <span>↗</span></button><pre id="functionOutput" class="output">Your result will appear here…</pre></article>
-        <article class="concept-card"><div class="card-top"><span class="concept-icon mint">◎</span><span class="module-no">MODULE 03</span></div><h3>Events</h3><p>Try mouse, keyboard and form events. Interact with the test area.</p><div class="event-playground" id="eventPlayground" tabindex="0">Hover, click or press a key here</div><p class="event-status" id="eventStatus">Waiting for an event…</p><input id="eventInput" class="mini-input" placeholder="Type to test input event"><button class="outline-btn" id="eventBtn">Test click event <span>↗</span></button></article>
-        <article class="concept-card"><div class="card-top"><span class="concept-icon yellow">↯</span><span class="module-no">MODULE 04</span></div><h3>Event triggers</h3><p>Trigger a click, attach or remove a listener, and dispatch a custom event.</p><div class="trigger-row"><button class="small-btn" id="triggerTarget">Target button</button><button class="small-btn" id="autoTrigger">Auto click</button></div><div class="trigger-row"><button class="small-btn" id="removeListener">Remove listener</button><button class="small-btn" id="customEventBtn">Custom event</button></div><p class="event-status" id="triggerStatus">Listener is active.</p></article>
-        <article class="concept-card popup-card"><div class="card-top"><span class="concept-icon pink">▢</span><span class="module-no">MODULE 05</span></div><h3>Popup boxes</h3><p>Practice the browser's alert, confirm and prompt dialog boxes.</p><div class="popup-actions"><button class="small-btn" id="alertBtn">Alert box</button><button class="small-btn" id="confirmBtn">Confirm order</button><button class="small-btn" id="promptBtn">Enter name</button></div><p class="event-status" id="popupStatus">Try a popup interaction.</p></article>
-          <article class="concept-card code-card"><div class="card-top"><span class="concept-icon dark">JS</span><span class="module-no">THE MINI PROJECT</span></div><h3>Learn by ordering</h3><p>The menu and cart below bring the concepts together: functions, variables, events, calculations and popups.</p><a class="outline-btn" href="#menu">Go to food menu <span>↘</span></a></article>
-      </div>
-    </section>
-
-    <section class="menu-section" id="menu"><div class="section-wrap">
-      <div class="section-heading"><div><div class="eyebrow">THE GOOD STUFF / 02</div><h2>Pick your <em>happiness.</em></h2></div><p>Campus classics, ready when you are. Add your favourites to the cart.</p></div>
-      <div class="menu-toolbar"><div class="menu-tabs"><button class="filter-btn active" data-filter="all">All bites</button><button class="filter-btn" data-filter="meal">Meals</button><button class="filter-btn" data-filter="snack">Snacks</button><button class="filter-btn" data-filter="drink">Drinks</button></div><label class="search-box">⌕ <input id="menuSearch" type="search" placeholder="Find your favourite…"></label></div>
-      <div class="food-grid" id="foodGrid"></div>
-    </div></section>
-
-    <section class="cart-section section-wrap" id="cart">
-      <div class="section-heading"><div><div class="eyebrow">YOUR ORDER / 03</div><h2>Your bite-sized <em>basket.</em></h2></div><p>Adjust quantities and watch your total update instantly.</p></div>
-      <div class="cart-layout"><div class="cart-panel"><div class="cart-panel-head"><h3>Order summary</h3><span id="cartItemLabel">0 items</span></div><div id="cartItems" class="cart-items"><div class="empty-cart"><span>🛍️</span><b>Your cart is hungry.</b><p>Add something delicious from the menu.</p><a href="#menu">Browse the menu →</a></div></div></div>
-      <aside class="bill-panel"><div class="bill-top"><span>THE CHECKOUT</span><span class="bill-spark">✳</span></div><h3>Almost <em>yours.</em></h3><div class="bill-line"><span>Subtotal</span><b id="subtotal">₹0.00</b></div><div class="bill-line"><span>Discount <small>(10% over ₹300)</small></span><b id="discount">−₹0.00</b></div><div class="bill-line"><span>GST <small>(5%)</small></span><b id="gst">₹0.00</b></div><div class="bill-total"><span>Total to pay</span><strong id="grandTotal">₹0.00</strong></div><button class="btn btn-primary checkout-btn" id="checkoutBtn">Place my order <span>→</span></button><p class="secure-note">✦ Demo checkout · No payment required</p><button class="clear-btn" id="clearCart">Clear cart</button></aside></div>
-    </section>
-  </main>
-
-  <footer><div class="footer-brand">interactive<span>bites</span> <small>© 2026 · A JavaScript lab project</small></div><p>Made for campus cravings & curious coders. <span>♥</span></p><a href="#home">Back to top ↑</a></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
-</html> -->
