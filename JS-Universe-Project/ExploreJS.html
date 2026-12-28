@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script> -->
+    <script src="https://unpkg.com/typewriter-effect@2.21.0/dist/core.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" defer></script> -->
     <script src="script.js" defer></script>
     <title>JS Universe</title>
 </head>
@@ -26,7 +32,13 @@
          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
      </header>
     <main>
-         <section id="js-vars">
+         <section class="learning-hero" data-aos="fade-up">
+           <div id="particles-js" aria-hidden="true"></div>
+           <p class="eyebrow">INTERACTIVE LEARNING</p>
+           <h2><span id="homeTypewriter">Explore JavaScript step by step</span></h2>
+           <p>Try the examples below and see JavaScript concepts in action.</p>
+         </section>
+         <section data-aos="fade-up" id="js-vars">
             <div class="main-div">
                 <div class="btn-1">
                    <h2>Variables</h2>
@@ -56,7 +68,7 @@
                 </div>
             </div>
          </section>
-         <section id="js-scope">
+         <section data-aos="fade-up" id="js-scope">
             <div class="main-div">
                 <div class="btn-2">
                    <h2>Scope</h2><br>
@@ -129,7 +141,7 @@
                 </div>
             </div>
          </section>
-         <section id="js-Functions">
+         <section data-aos="fade-up" id="js-Functions">
             <div class="main-div">
                 <div class="btn-3">
                    <h2>Functions</h2><br>
@@ -221,7 +233,7 @@
                 </div>
             </div>
          </section>
-         <section id="event-triggers">
+         <section data-aos="fade-up" id="event-triggers">
     <div class="main-div">
 
         <div class="btn-2">
@@ -311,7 +323,7 @@ function triggerCustomEvent() {
         </div>
     </div>
 </section>
-         <section id="js-popupBoxes">
+         <section data-aos="fade-up" id="js-popupBoxes">
             <div class="main-div">
                 <div class="btn-5">
                    <h2>Popup Boxes</h2><br>

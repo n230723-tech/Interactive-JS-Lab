@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script> -->
+    <script src="https://unpkg.com/typewriter-effect@2.21.0/dist/core.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" defer></script> -->
     <script src="script.js" defer></script>
     <title>JS Universe</title>
 </head>
@@ -18,11 +24,12 @@
         </nav>
      </header>
      <main>
-         <section id="home" class="home">
+         <section id="home" class="home home-hero" data-aos="fade-up">
+           <div id="particles-js" aria-hidden="true"></div>
           
-           <h1>Welcome to JavaScript World!</h1>
+           <h1><span id="homeTypewriter">Welcome to JavaScript World!</span></h1>
            <br>
-           <h2>Explore. Learn. Interact.</h2>
+           <h2 data-aos="fade-up" data-aos-delay="150">Explore. Learn. Interact.</h2>
            <br>
            <p>Welcome to JavaScript World, a place where you can discover the power of JavaScript
               and learn how it makes websites dynamic, interactive, and engaging.

@@ -371,3 +371,46 @@ function showPrompt() {
   renderCart();
   console.log(canteenName + " initialized successfully.");
 })();
+
+// ===== Third-page visual libraries: TypewriterJS, Particles.js and AOS =====
+document.addEventListener("DOMContentLoaded", function () {
+  // TypewriterJS: animate the canteen hero heading.
+  const headline = document.getElementById("homeTypewriter");
+  if (headline && window.Typewriter) {
+    const originalText = headline.textContent.trim();
+    headline.textContent = "";
+    new window.Typewriter(headline, { loop: true, delay: 55, deleteSpeed: 28 })
+      .typeString(originalText)
+      .pauseFor(1800)
+      .deleteAll()
+      .typeString("Fresh food. Happy campus!")
+      .pauseFor(1500)
+      .start();
+  }
+
+  // Particles.js: animated dots and connecting lines in the hero.
+  if (document.getElementById("particles-js") && window.particlesJS) {
+    window.particlesJS("particles-js", {
+      particles: {
+        number: { value: 42, density: { enable: true, value_area: 900 } },
+        color: { value: ["#ffffff", "#9cc7f5", "#f5c46a"] },
+        shape: { type: "circle" },
+        opacity: { value: 0.35, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 145, color: "#ffffff", opacity: 0.18, width: 1 },
+        move: { enable: true, speed: 1.5, direction: "none", random: false, straight: false, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
+        modes: { grab: { distance: 130, line_linked: { opacity: 0.35 } }, push: { particles_nb: 3 } }
+      },
+      retina_detect: true
+    });
+  }
+
+  // AOS: reveal page sections and menu cards while scrolling.
+  if (window.AOS) {
+    window.AOS.init({ duration: 750, easing: "ease-out-cubic", once: true, offset: 70 });
+  }
+});

@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="https://unpkg.com/typewriter-effect@2.21.0/dist/core.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
     <script src="script.js" defer></script>
     <title>JS Universe</title>
 </head>
@@ -30,9 +34,10 @@
          </section>
     </main> -->
     <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-aos="fade-up">
+      <div id="particles-js" aria-hidden="true"></div>
       <p class="eyebrow">CAMPUS CANTEEN ORDERING SYSTEM</p>
-      <h1>Good food. Easy ordering.</h1>
+      <h1><span id="homeTypewriter">Good food. Easy ordering.</span></h1>
       <p>Choose your favourite food, add it to your cart and place your order.</p>
       <a class="primary-link" href="#menu">Explore Menu <span aria-hidden="true">→</span></a>
     </section>
@@ -51,36 +56,34 @@
       </div>
 
       <div class="food-grid" id="foodGrid">
-        <article class="food-card" data-name="Veg Fried Rice">
+        <article class="food-card" data-aos="zoom-in" data-name="Veg Fried Rice">
           <div class="food-icon" aria-hidden="true">🍚</div>
           <div class="food-info"><h3>Veg Fried Rice</h3><p>Fresh vegetables tossed with rice.</p><strong>₹80</strong></div>
           <button class="add-button" type="button" data-id="rice">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Chicken Biryani">
+        <article class="food-card" data-aos="zoom-in" data-name="Chicken Biryani">
           <div class="food-icon" aria-hidden="true">🍗</div>
           <div class="food-info"><h3>Chicken Biryani</h3><p>Fragrant rice with delicious spices.</p><strong>₹150</strong></div>
           <button class="add-button" type="button" data-id="biryani">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Masala Dosa">
+        <article class="food-card" data-aos="zoom-in" data-name="Masala Dosa">
           <div class="food-icon" aria-hidden="true">🥞</div>
           <div class="food-info"><h3>Masala Dosa</h3><p>Crispy dosa with potato masala.</p><strong>₹60</strong></div>
           <button class="add-button" type="button" data-id="dosa">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Sandwich">
+        <article class="food-card" data-aos="zoom-in" data-name="Sandwich">
           <div class="food-icon" aria-hidden="true">🥪</div>
           <div class="food-info"><h3>Sandwich</h3><p>A tasty vegetable sandwich.</p><strong>₹50</strong></div>
           <button class="add-button" type="button" data-id="sandwich">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Fresh Juice">
+        <article class="food-card" data-aos="zoom-in" data-name="Fresh Juice">
           <div class="food-icon" aria-hidden="true">🥤</div>
           <div class="food-info"><h3>Fresh Juice</h3><p>A cool and refreshing drink.</p><strong>₹40</strong></div>
           <button class="add-button" type="button" data-id="juice">Add to Cart</button>
         </article>
       </div>
       <p class="no-results" id="noResults" hidden>No food items match your search.</p>
-      <div class="event-demo-row">
-        <p><strong>Event demo:</strong> Press a key while on this page.</p>
-        <span id="keyOutput" aria-live="polite">Last key: none</span>
+      <div class="event-demo-row" data-aos="fade-up">
         <button class="secondary-button" id="autoAddBtn" type="button">Auto Add First Item</button>
       </div>
     </section>
@@ -94,7 +97,7 @@
         </div>
       </div>
 
-      <div class="cart-layout">
+      <div class="cart-layout" data-aos="fade-up">
         <div class="cart-items" id="cartItems" aria-live="polite">
           <div class="empty-cart"><span aria-hidden="true">🛒</span><h3>Your cart is empty</h3><p>Add something delicious from the food menu.</p></div>
         </div>

@@ -207,7 +207,7 @@ section p {
     background-color: #344563;
     color: white;
 }
-/* Keep examples aligned consistently on the right */
+
 .main-div > div:last-child {
     flex: 1 1 0;
     min-width: 0;
@@ -1208,4 +1208,81 @@ body.canteen-page a:focus-visible {
   body.canteen-page .event-demo-row {
     width: 100%;
   }
+}
+
+
+
+html {
+   scroll-behavior: smooth; 
+}
+body:not(.canteen-page) {
+   padding-top: 72px; 
+}
+body:not(.canteen-page) > header {
+   position: fixed; 
+}
+.home-hero, .learning-hero {
+   position: relative;
+    isolation: isolate;
+     overflow: hidden; 
+}
+.home-hero {
+   background: linear-gradient(135deg, #172033, #245b91);
+    color: #fff; 
+}
+.home-hero h1, .home-hero h2, .home-hero p {
+   color: #fff; 
+}
+.learning-hero {
+    margin: 28px 25px 30px;
+    padding: 48px 35px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#172033,#245b91);
+    color: #fff; 
+}
+.learning-hero h2, .learning-hero p {
+   color: #fff; 
+}
+.eyebrow {
+   position: relative;
+    z-index: 1;
+}
+#particles-js {
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+   pointer-events: auto;
+}
+#particles-js canvas {
+   display: block;
+}
+.home-hero > *, .learning-hero > *, body.canteen-page .hero > * { position: relative; z-index: 1; }
+body.canteen-page {
+   margin: 0;
+   padding: 0;
+}
+body.canteen-page main > section {
+   margin: 0;
+   padding: 42px max(5%, calc((100% - 1100px) / 2));
+}
+body.canteen-page .hero {
+   position: relative;
+   isolation: isolate;
+    overflow: hidden;
+    padding-top: 52px;
+    padding-bottom: 44px; 
+}
+body.canteen-page .hero h1 { max-width: 760px; }
+.food-card { transition: box-shadow .25s ease, border-color .25s ease; }
+.food-card:hover { box-shadow: 0 14px 32px rgba(16,43,78,.13); border-color: #9bb9d8; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e6a93b; outline-offset: 3px; }
+@media (max-width: 760px) {
+  body:not(.canteen-page) { padding-top: 65px; }
+  .learning-hero { margin: 22px 14px; padding: 34px 22px; }
+  body.canteen-page main > section { padding: 32px 5%; }
+  
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

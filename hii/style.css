@@ -153,7 +153,7 @@ section p {
     padding: 20px;
     margin: 15px;
     border-radius: 10px;
-    width:500px;
+    width:350px;
 }
 .scope pre {
     white-space: pre-wrap;
@@ -180,7 +180,7 @@ section p {
     padding: 10px;
     margin: 5px;
     border-radius: 10px;
-    width:500px;
+    width:350px;
 }
 .function pre{
     white-space: pre-wrap;
@@ -303,7 +303,6 @@ footer{
         position: relative;
     }
 }
-/* Simple, clean styling for the Campus Canteen application */
 
 * {
   box-sizing: border-box;
